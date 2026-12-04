@@ -99,7 +99,7 @@ def make_reel(day, outdir, duration=20.0):
     song = music.pick(day, mood="calm")
     out_video = os.path.join(outdir, "reel.mp4")
 
-    print("Encoding final Reel with FFmpeg...")
+    print("Encoding optimized Reel with FFmpeg...")
     if bg_video:
         af = f"afade=t=in:d=0.8,afade=t=out:st={duration - 1.5:.2f}:d=1.5,volume=0.6,loudnorm=I=-16:TP=-1.5"
         cmd = [
@@ -112,7 +112,7 @@ def make_reel(day, outdir, duration=20.0):
             "-map", f"2:a",
             "-af", af,
             "-t", str(duration),
-            "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "26", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart",
             out_video
         ]
@@ -127,7 +127,7 @@ def make_reel(day, outdir, duration=20.0):
             "-map", "1:a",
             "-af", af,
             "-t", str(duration),
-            "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "26", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart",
             out_video
         ]
@@ -138,15 +138,13 @@ def make_reel(day, outdir, duration=20.0):
     if os.path.exists(frames_dir):
         os.rmdir(frames_dir)
 
-    # Save caption with same name format expected by prepare.py
     with open(os.path.join(outdir, "reel_caption.txt"), "w", encoding="utf-8") as f:
         f.write(q["caption"] + f"\n\n{song['credit']}")
 
-    # Also save general caption.txt for prepare.py compatibility
     with open(os.path.join(outdir, "caption.txt"), "w", encoding="utf-8") as f:
         f.write(q["caption"] + f"\n\n{song['credit']}")
 
-    print(f"Coral Reel with watermark successfully generated at: {out_video}")
+    print(f"Coral Reel successfully generated at: {out_video}")
 
 
 if __name__ == "__main__":
