@@ -99,7 +99,7 @@ def make_reel(day, outdir, duration=20.0):
     song = music.pick(day, mood="calm")
     out_video = os.path.join(outdir, "reel.mp4")
 
-    print("Encoding high-quality Reel with FFmpeg...")
+    print("Encoding fast lightweight Reel with FFmpeg...")
     if bg_video:
         af = f"afade=t=in:d=0.8,afade=t=out:st={duration - 1.5:.2f}:d=1.5,volume=0.6,loudnorm=I=-16:TP=-1.5"
         cmd = [
@@ -112,7 +112,7 @@ def make_reel(day, outdir, duration=20.0):
             "-map", f"2:a",
             "-af", af,
             "-t", str(duration),
-            "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "fast", "-b:v", "2.5M", "-maxrate", "3M", "-bufsize", "5M", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart",
             out_video
         ]
@@ -127,7 +127,7 @@ def make_reel(day, outdir, duration=20.0):
             "-map", "1:a",
             "-af", af,
             "-t", str(duration),
-            "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "fast", "-b:v", "2.5M", "-maxrate", "3M", "-bufsize", "5M", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart",
             out_video
         ]
