@@ -27,5 +27,6 @@ jobs:
           IG_ID: ${{ secrets.IG_ID }}
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          MEDIA_BASE_URL: https://raw.githubusercontent.com/vvagih-sketch/coral-treasures/main/
         run: |
           python publisher.py
