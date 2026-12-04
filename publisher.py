@@ -156,23 +156,17 @@ def publish_item(item, ig):
         with urllib.request.urlopen(req, timeout=30) as r:
             ctype, size = r.headers.get("Content-Type", ""), r.headers.get("Content-Length", "?")
         print(f"  video check: content-type={ctype}, size={size}, url={urls[0]}")
+        if not ctype.startswith("video/"):
+            raise NotReady(f"video URL is served as {ctype!r}, Instagram needs video/*")
 
-        # Try Reel container creation with fallback to media_type=VIDEO
-        try:
-            c = api("POST", f"{ig}/media", {
-                "media_type": "REELS",
-                "video_url": urls[0],
-                "caption": item["caption"],
-                "share_to_feed": "true"
-            })["id"]
-        except ApiError as err:
-            print(f"  REELS media_type=REELS failed ({err}). Retrying with media_type=VIDEO...")
-            c = api("POST", f"{ig}/media", {
-                "media_type": "VIDEO",
-                "video_url": urls[0],
-                "caption": item["caption"],
-                "share_to_feed": "true"
-            })["id"]
+        # Reels require media_type=REELS for 9:16 vertical format
+        c = api("POST", f"{ig}/media", {
+            "media_type": "REELS",
+            "video_url": urls[0],
+            "caption": item["caption"],
+            "share_to_feed": "true"
+        })["id"]
+        wait_finished(c, 300)
 
         wait_finished(c, 300) # 5 minutes for video processing
         
