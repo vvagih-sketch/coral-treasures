@@ -12,16 +12,20 @@ Write-Host "========================================================" -Foregroun
 $dateStr = Read-Host "Enter the date to generate (YYYY-MM-DD) [Press Enter for today]"
 if ([string]::IsNullOrWhiteSpace($dateStr)) { $dateStr = Get-Date -Format "yyyy-MM-dd" }
 
-# Ask for LOCAL Time (Volgograd time)
-$timeStr = Read-Host "Enter your LOCAL time to post (HH:MM) [Press Enter for current local time]"
-if ([string]::IsNullOrWhiteSpace($timeStr)) { $timeStr = Get-Date -Format "HH:mm" }
+# Ask for LOCAL Time
+$timeStr = Read-Host "Enter your LOCAL time to post (HH:MM) [Press Enter to post IMMEDIATELY]"
+if ([string]::IsNullOrWhiteSpace($timeStr)) {
+    # If empty, set time 5 minutes in the past so it is immediately due in GitHub
+    $localDateTime = (Get-Date).AddMinutes(-5)
+    Write-Host "No time entered. Setting post time to IMMEDIATELY (due now)." -ForegroundColor Cyan
+} else {
+    $localDateTime = [datetime]::ParseExact("$dateStr $timeStr", "yyyy-MM-dd HH:mm", $null)
+}
 
-# Convert LOCAL time to UTC automatically based on your Windows system timezone
-$localDateTime = [datetime]::ParseExact("$dateStr $timeStr", "yyyy-MM-dd HH:mm", $null)
 $utcDateTime = $localDateTime.ToUniversalTime()
 $utcString = $utcDateTime.ToString("yyyy-MM-ddTHH:mm:00Z")
 
-Write-Host "`nTarget Post Time: $timeStr (Local) -> $utcString (UTC)" -ForegroundColor Cyan
+Write-Host "`nTarget Post Time: $utcString (UTC)" -ForegroundColor Cyan
 
 Write-Host "`n[1/4] Generating daily quote & caption..." -ForegroundColor Yellow
 & $python writer.py $dateStr
@@ -37,11 +41,11 @@ if ($LASTEXITCODE -ne 0) { Write-Host "Prepare failed. Stopping." -ForegroundCol
 
 Write-Host "`n[4/4] Pushing to GitHub..." -ForegroundColor Yellow
 git add .
-git commit -m "Coral Reel auto-post for $dateStr at $timeStr local"
+git commit -m "Coral Reel auto-post for $dateStr"
 git pull --rebase
 git push
 
 Write-Host "`n========================================================" -ForegroundColor Green
-Write-Host "SUCCESS! Coral Reel generated, prepared, and pushed to GitHub." -ForegroundColor Green
-Write-Host "GitHub Actions will automatically publish it to Instagram at $timeStr your local time." -ForegroundColor Green
+Write-Host "SUCCESS! Generated and pushed to GitHub as DUE NOW." -ForegroundColor Green
+Write-Host "GitHub Actions will publish it to Instagram on the next check (or right away if you trigger workflow_dispatch)." -ForegroundColor Green
 Write-Host "========================================================" -ForegroundColor Green
