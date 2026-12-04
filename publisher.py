@@ -95,7 +95,8 @@ def api(method, path, params=None, retries=2):
                 time.sleep(5 * (attempt + 1))
                 continue
             raise ApiError(f"HTTP {e.code}: {err.get('message', body[:200])} "
-                           f"(code {err.get('code')}, subcode {err.get('error_subcode')})")
+                           f"(code {err.get('code')}, subcode {err.get('error_subcode')}) "
+                           f"| user_msg={err.get('error_user_msg')} | fbtrace={err.get('fbtrace_id')}")
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             if attempt < retries:
                 time.sleep(5 * (attempt + 1))
@@ -146,6 +147,13 @@ def publish_item(item, ig):
         wait_finished(c)
         
     elif item["type"] == "reels":
+        req = urllib.request.Request(urls[0], method="HEAD")
+        with urllib.request.urlopen(req, timeout=30) as r:
+            ctype, size = r.headers.get("Content-Type", ""), r.headers.get("Content-Length", "?")
+        print(f"  video check: content-type={ctype}, size={size}, url={urls[0]}")
+        if not ctype.startswith("video/"):
+            raise NotReady(f"video URL is served as {ctype!r}, Instagram needs video/*")
+
         # Reels require a video URL, media_type=REELS, and a longer processing timeout
         c = api("POST", f"{ig}/media", {
             "media_type": "REELS",
