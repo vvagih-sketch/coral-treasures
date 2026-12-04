@@ -157,7 +157,7 @@ def publish_item(item, ig):
             ctype, size = r.headers.get("Content-Type", ""), r.headers.get("Content-Length", "?")
         print(f"  video check: content-type={ctype}, size={size}, url={urls[0]}")
 
-        # Try Reel container creation with fallback parameters
+        # Try Reel container creation with fallback to media_type=VIDEO
         try:
             c = api("POST", f"{ig}/media", {
                 "media_type": "REELS",
@@ -166,11 +166,12 @@ def publish_item(item, ig):
                 "share_to_feed": "true"
             })["id"]
         except ApiError as err:
-            print(f"  REELS attempt with share_to_feed failed ({err}). Retrying without share_to_feed...")
+            print(f"  REELS media_type=REELS failed ({err}). Retrying with media_type=VIDEO...")
             c = api("POST", f"{ig}/media", {
-                "media_type": "REELS",
+                "media_type": "VIDEO",
                 "video_url": urls[0],
-                "caption": item["caption"]
+                "caption": item["caption"],
+                "share_to_feed": "true"
             })["id"]
 
         wait_finished(c, 300) # 5 minutes for video processing
