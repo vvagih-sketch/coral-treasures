@@ -69,14 +69,12 @@ def render_animated_reel_frames(quote_obj, outdir, duration=20.0, fps=30):
             d.text((cx, y), ln, font=f_quote, fill=(255, 255, 255, 255), anchor="mm")
             y += lh
 
-        # Source / Tradition underneath in smaller font
         if chars_to_show > 10:
             sub_text = f"— {tradition} —"
             sub_y = y + 45
             d.text((cx, sub_y + 2), sub_text, font=f_sub, fill=(0, 0, 0, 140), anchor="mm")
             d.text((cx, sub_y), sub_text, font=f_sub, fill=(255, 205, 110, 255), anchor="mm")
 
-        # Instagram Handle watermark at the bottom in small letters
         handle_text = "@coral_treasures"
         handle_y = 1820
         d.text((cx, handle_y + 1), handle_text, font=f_handle, fill=(0, 0, 0, 140), anchor="mm")
@@ -140,7 +138,12 @@ def make_reel(day, outdir, duration=20.0):
     if os.path.exists(frames_dir):
         os.rmdir(frames_dir)
 
+    # Save caption with same name format expected by prepare.py
     with open(os.path.join(outdir, "reel_caption.txt"), "w", encoding="utf-8") as f:
+        f.write(q["caption"] + f"\n\n{song['credit']}")
+
+    # Also save general caption.txt for prepare.py compatibility
+    with open(os.path.join(outdir, "caption.txt"), "w", encoding="utf-8") as f:
         f.write(q["caption"] + f"\n\n{song['credit']}")
 
     print(f"Coral Reel with watermark successfully generated at: {out_video}")
@@ -148,5 +151,5 @@ def make_reel(day, outdir, duration=20.0):
 
 if __name__ == "__main__":
     d = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else date.today()
-    outdir = os.path.join(HERE, "output")
+    outdir = os.path.join(HERE, "output", d.isoformat())
     make_reel(d, outdir)

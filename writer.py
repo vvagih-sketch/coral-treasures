@@ -48,7 +48,6 @@ def quote_for_day(day):
     used = load_used_quotes()
     day_str = day.isoformat()
 
-    # If already assigned for this date, keep it consistent on re-runs
     if day_str in used:
         num = used[day_str]
         match = next((q for q in quotes if q["number"] == num), None)
@@ -58,7 +57,6 @@ def quote_for_day(day):
     used_numbers = set(used.values())
     available = [q for q in quotes if q["number"] not in used_numbers]
 
-    # Reset if all quotes have been used
     if not available:
         used = {}
         save_used_quotes(used)
@@ -97,7 +95,13 @@ def generate_day(day, save=False):
     if save:
         folder = os.path.join(HERE, "output")
         os.makedirs(folder, exist_ok=True)
-        with open(os.path.join(folder, f"reading_{day.isoformat()}.json"), "w", encoding="utf-8") as f:
+        # Save as readings_YYYY-MM-DD.json for prepare.py
+        with open(os.path.join(folder, f"readings_{day.isoformat()}.json"), "w", encoding="utf-8") as f:
+            json.dump(result, f, indent=2, ensure_ascii=False)
+        # Also save in dated folder
+        dated_folder = os.path.join(folder, day.isoformat())
+        os.makedirs(dated_folder, exist_ok=True)
+        with open(os.path.join(dated_folder, f"reading_{day.isoformat()}.json"), "w", encoding="utf-8") as f:
             json.dump(result, f, indent=2, ensure_ascii=False)
     return result
 
