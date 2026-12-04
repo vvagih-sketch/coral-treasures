@@ -1,32 +1,36 @@
-name: Publish Coral Reels to Instagram
+name: publish
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: "*/15 * * * *"
   workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-
+          python-version: "3.12"
       - name: Install dependencies
-        run: |
-          pip install requests
-
-      - name: Run Publisher
+        run: pip install requests
+      - name: Publish due posts
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_ID: ${{ secrets.IG_ID }}
-          TG_TOKEN: ${{ secrets.TG_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          MEDIA_BASE_URL: https://vvagih-sketch.github.io/coral-treasures/
+        run: python publisher.py
+      - name: Save state
+        if: always()
         run: |
-          python publisher.py
+          git config user.name "coral-bot"
+          git config user.email "coral-bot@users.noreply.github.com"
+          git add schedule.json
+          git diff --staged --quiet || (git commit -m "update schedule" && git pull --rebase && git push)

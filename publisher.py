@@ -49,12 +49,7 @@ def now_utc():
 
 
 def parse_when(s):
-    s = str(s).strip().replace("Z", "").replace("+00:00", "")
-    if "T" in s:
-        parts = s.split("T")
-        time_parts = parts[1].split(":")[:3]
-        s = f"{parts[0]}T{':'.join(time_parts)}"
-    return datetime.fromisoformat(s).replace(tzinfo=timezone.utc)
+    return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
 def need(name):
