@@ -1,0 +1,313 @@
+{
+  "tracks": [
+    {
+      "id": "a-kind-of-hope",
+      "file": "audio/a_kind_of_hope.mp3",
+      "title": "A Kind Of Hope",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "calm"},
+        {"start": 78, "mood": "tender"},
+        {"start": 108, "mood": "uplifting"},
+        {"start": 216, "mood": "dramatic"}
+      ]
+    },
+    {
+      "id": "titan",
+      "file": "audio/titan.mp3",
+      "title": "Titan",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "uplifting"},
+        {"start": 45, "mood": "dramatic"},
+        {"start": 90, "mood": "calm"}
+      ]
+    },
+    {
+      "id": "horizon",
+      "file": "audio/horizon.mp3",
+      "title": "Horizon",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "calm"},
+        {"start": 30, "mood": "tender"},
+        {"start": 75, "mood": "uplifting"}
+      ]
+    },
+    {
+      "id": "this-too-shall-pass",
+      "file": "audio/this_too_shall_pass.mp3",
+      "title": "This Too Shall Pass",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "tender"},
+        {"start": 60, "mood": "calm"},
+        {"start": 120, "mood": "dramatic"}
+      ]
+    },
+    {
+      "id": "in-dreams",
+      "file": "audio/in_dreams.mp3",
+      "title": "In Dreams",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "calm"},
+        {"start": 40, "mood": "tender"},
+        {"start": 95, "mood": "uplifting"}
+      ]
+    },
+    {
+      "id": "march-of-the-mind",
+      "file": "audio/march_of_the_mind.mp3",
+      "title": "March of the Mind",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "dramatic"},
+        {"start": 50, "mood": "uplifting"},
+        {"start": 110, "mood": "calm"}
+      ]
+    },
+    {
+      "id": "essence-of-silence",
+      "file": "audio/essence_of_silence.mp3",
+      "title": "The Essence of Silence",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "calm"},
+        {"start": 65, "mood": "tender"},
+        {"start": 130, "mood": "dramatic"}
+      ]
+    },
+    {
+      "id": "escape",
+      "file": "audio/escape.mp3",
+      "title": "Escape",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "uplifting"},
+        {"start": 55, "mood": "dramatic"},
+        {"start": 115, "mood": "tender"}
+      ]
+    },
+    {
+      "id": "meeting-again",
+      "file": "audio/meeting_again.mp3",
+      "title": "Meeting Again",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "tender"},
+        {"start": 40, "mood": "calm"},
+        {"start": 90, "mood": "uplifting"}
+      ]
+    },
+    {
+      "id": "redwood",
+      "file": "audio/redwood.mp3",
+      "title": "Redwood",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "calm"},
+        {"start": 50, "mood": "uplifting"},
+        {"start": 100, "mood": "dramatic"}
+      ]
+    },
+    {
+      "id": "growing-up",
+      "file": "audio/growing_up.mp3",
+      "title": "Growing Up",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "uplifting"},
+        {"start": 45, "mood": "tender"},
+        {"start": 95, "mood": "calm"}
+      ]
+    },
+    {
+      "id": "bring-it-on",
+      "file": "audio/bring_it_on.mp3",
+      "title": "Bring It On",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "dramatic"},
+        {"start": 60, "mood": "uplifting"},
+        {"start": 120, "mood": "calm"}
+      ]
+    },
+    {
+      "id": "beyond-these-walls",
+      "file": "audio/beyond_these_walls.mp3",
+      "title": "Beyond These Walls",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "calm"},
+        {"start": 35, "mood": "tender"},
+        {"start": 80, "mood": "dramatic"}
+      ]
+    },
+    {
+      "id": "passing-time",
+      "file": "audio/passing_time.mp3",
+      "title": "Passing Time",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "tender"},
+        {"start": 50, "mood": "calm"},
+        {"start": 100, "mood": "uplifting"}
+      ]
+    },
+    {
+      "id": "first-snow",
+      "file": "audio/first_snow.mp3",
+      "title": "The First Snow",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "calm"},
+        {"start": 40, "mood": "tender"},
+        {"start": 90, "mood": "uplifting"}
+      ]
+    },
+    {
+      "id": "komorebi",
+      "file": "audio/komorebi.mp3",
+      "title": "Komorebi",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "tender"},
+        {"start": 45, "mood": "calm"},
+        {"start": 95, "mood": "uplifting"}
+      ]
+    },
+    {
+      "id": "solitude",
+      "file": "audio/solitude.mp3",
+      "title": "Solitude",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "calm"},
+        {"start": 60, "mood": "tender"},
+        {"start": 120, "mood": "dramatic"}
+      ]
+    },
+    {
+      "id": "caketown",
+      "file": "audio/caketown.mp3",
+      "title": "Caketown",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "uplifting"},
+        {"start": 40, "mood": "dramatic"},
+        {"start": 85, "mood": "calm"}
+      ]
+    },
+    {
+      "id": "omni",
+      "file": "audio/omni.mp3",
+      "title": "Omni",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "dramatic"},
+        {"start": 50, "mood": "uplifting"},
+        {"start": 105, "mood": "calm"}
+      ]
+    },
+    {
+      "id": "signal-to-noise",
+      "file": "audio/signal_to_noise.mp3",
+      "title": "Signal to Noise",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "calm"},
+        {"start": 55, "mood": "tender"},
+        {"start": 110, "mood": "dramatic"}
+      ]
+    },
+    {
+      "id": "infinitum",
+      "file": "audio/infinitum.mp3",
+      "title": "Infinitum",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "uplifting"},
+        {"start": 50, "mood": "dramatic"},
+        {"start": 100, "mood": "calm"}
+      ]
+    },
+    {
+      "id": "son-doong",
+      "file": "audio/son_doong.mp3",
+      "title": "Son Doong",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "segments": [
+        {"start": 0, "mood": "calm"},
+        {"start": 45, "mood": "tender"},
+        {"start": 95, "mood": "uplifting"}
+      ]
+    }
+  ]
+}
