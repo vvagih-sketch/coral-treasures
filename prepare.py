@@ -72,8 +72,12 @@ def prepare(day, repo, time_utc, approve, prune_days=14):
     sched = os.path.join(repo, "schedule.json")
     items = load(sched)
     
-    # If the time passed in is a full ISO string (contains 'T'), use it. Otherwise, append to day.
-    when_utc = time_utc if "T" in time_utc else f"{day}T{time_utc}:00Z"
+    if "T" in time_utc:
+        clean_t = time_utc.replace("Z", "").split("T")
+        time_parts = clean_t[1].split(":")[:3]
+        when_utc = f"{clean_t[0]}T{':'.join(time_parts)}Z"
+    else:
+        when_utc = f"{day}T{time_utc}:00Z"
     
     # --- 1. SCHEDULE CAROUSEL ---
     if slides:
