@@ -7,9 +7,9 @@
       "media/2026-12-04/reel/reel.mp4"
     ],
     "caption": "\"Resilience and a refusal to succumb to despair are powerful reminders of the importance of dignity and self-respect.\"\n\n✨ Ancient wisdom from Aztec to anchor your day in peace and positivity.\n\nTake a slow, deep breath and let this truth resonate within you today. 🌊🌿\n\nDrop a 💙 if this speaks to you, and tag someone who needs a moment of calm today.\n\n#coralcleansing #dailywisdom #ancientwisdom #positiveenergy #mindfulmoments #peacefulmind #wisdomquotes #coral_treasures\n\nMusic: \"Growing Up\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.",
-    "status": "approved",
+    "status": "expired",
     "attempts": 2,
-    "last_error": "HTTP 400: Fatal (code -1, subcode 2207085) | user_msg=An internal server error occurred. Please try again later. | fbtrace=APwGZrbItrZWeEq6RCNcaZM",
+    "last_error": "more than 12h late, not posted",
     "updated_utc": "2026-12-05T02:41:26+00:00"
   },
   {
@@ -20,9 +20,11 @@
       "media/2026-12-05/reel/reel.mp4"
     ],
     "caption": "\"Loyalty, community, unity, and cooperation are key themes.\"\n\n✨ Ancient wisdom from African to anchor your day in peace and positivity.\n\nTake a slow, deep breath and let this truth resonate within you today. 🌊🌿\n\nDrop a 💙 if this speaks to you, and tag someone who needs a moment of calm today.\n\n#coralcleansing #dailywisdom #ancientwisdom #positiveenergy #mindfulmoments #peacefulmind #wisdomquotes #coral_treasures\n\nMusic: \"Solitude\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.",
-    "status": "approved",
+    "status": "published",
     "attempts": 1,
-    "last_error": "HTTP 400: Fatal (code -1, subcode 2207085) | user_msg=An internal server error occurred. Please try again later. | fbtrace=A47lNvwlyba7z1cWoDP26nz",
-    "updated_utc": "2026-12-05T02:42:00+00:00"
+    "last_error": "recovered: found on the account already",
+    "updated_utc": "2026-12-05T03:52:43+00:00",
+    "published_id": "18433556410153165",
+    "permalink": "https://www.instagram.com/reel/DgjQB0vhKSp/"
   }
 ]
