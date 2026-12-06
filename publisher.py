@@ -195,6 +195,8 @@ def publish_item(item, ig):
         headers = {
             "Authorization": f"OAuth {need('IG_TOKEN')}",
             "offset": "0",
+            "Content-Length": str(file_size),
+            "X-Entity-Length": str(file_size),
             "Content-Type": "application/octet-stream"
         }
         resp = requests.post(upload_url, data=video_bytes, headers=headers, timeout=300)
