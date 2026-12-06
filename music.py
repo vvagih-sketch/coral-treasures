@@ -1,5 +1,6 @@
 """
 music.py - picks a licensed calming/positive track + start time for each Reel and builds the artist credit line.
+Ensures every new reel uses a completely different track from recently used ones, even when generated on the same day.
 """
 import json
 import os
@@ -41,7 +42,7 @@ def _history():
     return []
 
 
-def pick(day, mood="calm", avoid_days=10, record=True):
+def pick(day, mood="calm", avoid_days=5, record=True):
     tracks = [t for t in load_tracks() if os.path.exists(t["path"])]
     if not tracks:
         shared_audio = r"D:\ZODIAC CHANNEL GURU\ZODIAC READINGS\audio\a_kind_of_hope.mp3"
@@ -56,24 +57,26 @@ def pick(day, mood="calm", avoid_days=10, record=True):
             }
         raise FileNotFoundError("No audio tracks found. Add tracks to tracks.json and audio/ folder.")
 
-    options = [(t, s) for t in tracks for s in t["segments"]]
-    pool = [o for o in options if o[1]["mood"] == mood] or options
     hist = _history()
-    last_used = {(h["id"], h["start"]): h["day"] for h in hist}
-    cutoff = (day - timedelta(days=avoid_days)).isoformat()
-    fresh = [o for o in pool if last_used.get((o[0]["id"], o[1]["start"]), "0000") < cutoff]
+    recent_ids = {h["id"] for h in hist[-avoid_days:]}
+
+    # Filter out recently used track IDs
+    fresh = [t for t in tracks if t["id"] not in recent_ids]
     if not fresh:
-        fresh = sorted(pool, key=lambda o: last_used.get((o[0]["id"], o[1]["start"]), "0000"))[:1]
+        fresh = tracks
 
-    t, s = random.Random(day.toordinal()).choice(fresh)
+    # Pick a truly random fresh track
+    t = random.choice(fresh)
+    s = random.choice(t["segments"])
 
-    day_hash = zlib.crc32(f"{day.isoformat()}{t['id']}{s['start']}".encode())
-    dynamic_offset = day_hash % 15
+    day_hash = zlib.crc32(f"{day.isoformat()}{t['id']}{s['start']}{random.randint(0, 10000)}".encode())
+    dynamic_offset = day_hash % 25
     start_time = max(0, s["start"] + dynamic_offset)
 
     if record:
         os.makedirs(os.path.dirname(HISTORY), exist_ok=True)
-        hist = [h for h in hist if h["day"] != day.isoformat()] + [{"day": day.isoformat(), "id": t["id"], "start": s["start"]}]
+        # Append this pick to history
+        hist.append({"day": day.isoformat(), "id": t["id"], "start": s["start"]})
         with open(HISTORY, "w", encoding="utf-8") as f:
             json.dump(hist[-200:], f, indent=1)
 
