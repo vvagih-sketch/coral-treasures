@@ -142,10 +142,13 @@ def base_url():
 
 # ---------------------------------------------------------------- posting
 def publish_item(item, ig):
-    urls = [base_url() + urllib.parse.quote(p) for p in item["images"]]
-    for u in urls:
-        if not url_ok(u):
-            raise NotReady(f"media not reachable yet: {u}")
+    if item["type"] != "reels":
+        urls = [base_url() + urllib.parse.quote(p) for p in item["images"]]
+        for u in urls:
+            if not url_ok(u):
+                raise NotReady(f"media not reachable yet: {u}")
+    else:
+        urls = []
             
     if item["type"] == "image":
         c = api("POST", f"{ig}/media", {"image_url": urls[0], "caption": item["caption"]})["id"]
