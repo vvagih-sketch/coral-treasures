@@ -152,23 +152,55 @@ def publish_item(item, ig):
         wait_finished(c)
         
     elif item["type"] == "reels":
-        req = urllib.request.Request(urls[0], method="HEAD")
-        with urllib.request.urlopen(req, timeout=30) as r:
-            ctype, size = r.headers.get("Content-Type", ""), r.headers.get("Content-Length", "?")
-        print(f"  video check: content-type={ctype}, size={size}, url={urls[0]}")
-        if not ctype.startswith("video/"):
-            raise NotReady(f"video URL is served as {ctype!r}, Instagram needs video/*")
+        # Find local video path
+        rel_path = item["images"][0]
+        local_video = os.path.join(HERE, rel_path)
+        if not os.path.exists(local_video):
+            local_video = rel_path.replace("media/", "output/")
+        if not os.path.exists(local_video):
+            # Fallback check
+            date_str = item["id"].replace("-reels", "")
+            local_video = os.path.join(HERE, "output", date_str, "reel.mp4")
 
-        # Reels require media_type=REELS for 9:16 vertical format
-        c = api("POST", f"{ig}/media", {
+        if not os.path.exists(local_video):
+            raise ApiError(f"Local video file not found for upload: {local_video}")
+
+        file_size = os.path.getsize(local_video)
+        print(f"  Uploading video via Meta Resumable Upload: {local_video} ({file_size} bytes)")
+
+        # 1. Initialize resumable upload session
+        init_res = api("POST", f"{ig}/media", {
             "media_type": "REELS",
-            "video_url": urls[0],
+            "upload_type": "resumable",
             "caption": item["caption"],
             "share_to_feed": "true"
-        })["id"]
-        wait_finished(c, 300)
+        })
+        upload_url = init_res.get("uri")
+        c = init_res.get("id")
 
-        wait_finished(c, 300) # 5 minutes for video processing
+        if not upload_url:
+            raise ApiError(f"Failed to initialize resumable upload session: {init_res}")
+
+        # 2. Upload binary file bytes
+        with open(local_video, "rb") as vf:
+            video_bytes = vf.read()
+
+        req = urllib.request.Request(
+            upload_url,
+            data=video_bytes,
+            headers={
+                "Authorization": f"OAuth {need('IG_TOKEN')}",
+                "file_offset": "0",
+                "Content-Type": "application/octet-stream"
+            },
+            method="POST"
+        )
+        with urllib.request.urlopen(req, timeout=300) as ur:
+            upload_resp = json.loads(ur.read().decode())
+            print("  Resumable upload response:", upload_resp)
+
+        # 3. Wait for video processing
+        wait_finished(c, 300)
         
     elif item["type"] == "carousel":
         if not 2 <= len(urls) <= 10:
