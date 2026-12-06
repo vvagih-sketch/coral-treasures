@@ -1,8 +1,13 @@
 [
  {
-  "day": "2026-12-04",
-  "id": "growing-up",
-  "start": 95
+  "day": "2026-12-05",
+  "id": "first-snow",
+  "start": 90
+ },
+ {
+  "day": "2026-12-05",
+  "id": "signal-to-noise",
+  "start": 55
  },
  {
   "day": "2026-12-05",
@@ -10,8 +15,18 @@
   "start": 0
  },
  {
+  "day": "2026-12-05",
+  "id": "beyond-these-walls",
+  "start": 0
+ },
+ {
+  "day": "2026-12-05",
+  "id": "infinitum",
+  "start": 50
+ },
+ {
   "day": "2026-12-07",
-  "id": "son-doong",
+  "id": "essence-of-silence",
   "start": 0
  }
 ]
