@@ -1,6 +1,6 @@
 """
 publisher.py - automatically publishes scheduled approved posts (carousels & reels) to Instagram via Meta Graph API.
-Uses temporary high-speed CDN upload for reels to guarantee 100% success without subcode 2207085 errors.
+Uses GitHub Pages CDN URL with video/mp4 MIME type and media_type=REELS for 9:16 vertical reels.
 """
 import argparse
 import json
@@ -114,29 +114,6 @@ def url_ok(url):
         return False
 
 
-def upload_to_tmpfiles(filepath):
-    url = "https://tmpfiles.org/api/v1/upload"
-    boundary = "----WebKitFormBoundary7MA4YWxkTrZu0gW"
-    with open(filepath, "rb") as f:
-        file_bytes = f.read()
-    filename = os.path.basename(filepath)
-    body = (
-        f"--{boundary}\r\n"
-        f'Content-Disposition: form-data; name="file"; filename="{filename}"\r\n'
-        f"Content-Type: video/mp4\r\n\r\n"
-    ).encode("utf-8") + file_bytes + f"\r\n--{boundary}--\r\n".encode("utf-8")
-
-    req = urllib.request.Request(
-        url,
-        data=body,
-        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}
-    )
-    with urllib.request.urlopen(req, timeout=60) as r:
-        res = json.loads(r.read())
-        dl_url = res["data"]["url"].replace("tmpfiles.org/", "tmpfiles.org/dl/")
-        return dl_url
-
-
 def wait_finished(container_id, timeout=300):
     end = time.time() + timeout
     while time.time() < end:
@@ -172,35 +149,26 @@ def already_posted(item, ig):
 
 
 def publish_item(item, ig):
-    if item["type"] != "reels":
-        urls = [base_url() + urllib.parse.quote(p) for p in item["images"]]
-        for u in urls:
-            if not url_ok(u):
-                raise NotReady(f"media not reachable yet: {u}")
+    urls = [base_url() + urllib.parse.quote(p) for p in item["images"]]
+    for u in urls:
+        if not url_ok(u):
+            raise NotReady(f"media not reachable yet: {u}")
 
     if item["type"] == "image":
         c = api("POST", f"{ig}/media", {"image_url": urls[0], "caption": item["caption"]})["id"]
         wait_finished(c)
         
     elif item["type"] == "reels":
-        rel_path = item["images"][0]
-        local_video = os.path.join(HERE, rel_path)
-        if not os.path.exists(local_video):
-            local_video = rel_path.replace("media/", "output/")
-        if not os.path.exists(local_video):
-            date_str = item["id"].replace("-reels", "")
-            local_video = os.path.join(HERE, "output", date_str, "reel.mp4")
-
-        if not os.path.exists(local_video):
-            raise ApiError(f"Local video file not found for upload: {local_video}")
-
-        print(f"  Uploading video to public CDN: {local_video}")
-        public_video_url = upload_to_tmpfiles(local_video)
-        print(f"  Public CDN Video URL: {public_video_url}")
+        req = urllib.request.Request(urls[0], method="HEAD")
+        with urllib.request.urlopen(req, timeout=30) as r:
+            ctype, size = r.headers.get("Content-Type", ""), r.headers.get("Content-Length", "?")
+        print(f"  video check: content-type={ctype}, size={size}, url={urls[0]}")
+        if not ctype.startswith("video/"):
+            raise NotReady(f"video URL is served as {ctype!r}, Instagram needs video/*")
 
         c = api("POST", f"{ig}/media", {
             "media_type": "REELS",
-            "video_url": public_video_url,
+            "video_url": urls[0],
             "caption": item["caption"],
             "share_to_feed": "true"
         })["id"]
