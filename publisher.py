@@ -18,7 +18,7 @@ GRAPH = os.environ.get("GRAPH_HOST", "https://graph.facebook.com").rstrip("/")
 VERSION = os.environ.get("GRAPH_VERSION", "v25.0")
 MAX_ATTEMPTS = 3
 MAX_PER_RUN = 2
-MAX_LATE_HOURS = 12
+MAX_LATE_HOURS = 48
 
 
 class ApiError(Exception):
