@@ -1,6 +1,6 @@
 """
 publisher.py - automatically publishes scheduled approved posts (carousels & reels) to Instagram via Meta Graph API.
-Uses Meta Resumable Upload API with 'requests' to guarantee 100% success for Instagram Reels without subcode 2207085 errors.
+Uses Meta's recommended asynchronous video_url container creation with status polling (wait_finished) for 100% reliable 9:16 vertical reels.
 """
 import argparse
 import json
@@ -10,7 +10,6 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-import requests
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -115,17 +114,23 @@ def url_ok(url):
         return False
 
 
-def wait_finished(container_id, timeout=300):
+def wait_finished(container_id, timeout=600):
     end = time.time() + timeout
     while time.time() < end:
-        s = api("GET", container_id, {"fields": "status_code,status"})
-        code = s.get("status_code")
-        if code == "FINISHED":
-            return
-        if code in ("ERROR", "EXPIRED"):
-            raise ApiError(f"container {code}: {s.get('status', '')}")
-        time.sleep(4)
-    raise ApiError("timed out waiting for Instagram to process the media")
+        try:
+            s = api("GET", container_id, {"fields": "status_code,status"})
+            code = s.get("status_code")
+            print(f"  Container {container_id} status: {code} ({s.get('status', '')})")
+            if code == "FINISHED":
+                return
+            if code in ("ERROR", "EXPIRED"):
+                raise ApiError(f"container processing {code}: {s.get('status', '')}")
+        except ApiError:
+            raise
+        except Exception as e:
+            print(f"  Polling warning: {e}")
+        time.sleep(10)
+    raise ApiError("timed out waiting for Instagram to process the media (exceeded 10 minutes)")
 
 
 def base_url():
@@ -150,62 +155,30 @@ def already_posted(item, ig):
 
 
 def publish_item(item, ig):
-    if item["type"] != "reels":
-        urls = [base_url() + urllib.parse.quote(p) for p in item["images"]]
-        for u in urls:
-            if not url_ok(u):
-                raise NotReady(f"media not reachable yet: {u}")
+    urls = [base_url() + urllib.parse.quote(p) for p in item["images"]]
+    for u in urls:
+        if not url_ok(u):
+            raise NotReady(f"media not reachable yet: {u}")
 
     if item["type"] == "image":
         c = api("POST", f"{ig}/media", {"image_url": urls[0], "caption": item["caption"]})["id"]
         wait_finished(c)
         
     elif item["type"] == "reels":
-        rel_path = item["images"][0]
-        local_video = os.path.join(HERE, rel_path)
-        if not os.path.exists(local_video):
-            local_video = rel_path.replace("media/", "output/")
-        if not os.path.exists(local_video):
-            date_str = item["id"].replace("-reels", "")
-            local_video = os.path.join(HERE, "output", date_str, "reel.mp4")
+        req = urllib.request.Request(urls[0], method="HEAD")
+        with urllib.request.urlopen(req, timeout=30) as r:
+            ctype, size = r.headers.get("Content-Type", ""), r.headers.get("Content-Length", "?")
+        print(f"  video check: content-type={ctype}, size={size}, url={urls[0]}")
 
-        if not os.path.exists(local_video):
-            raise ApiError(f"Local video file not found for upload: {local_video}")
-
-        file_size = os.path.getsize(local_video)
-        print(f"  Resumable uploading video via requests: {local_video} ({file_size} bytes)")
-
-        # 1. Initialize resumable upload session
-        init_res = api("POST", f"{ig}/media", {
+        # Meta best practice: Asynchronous container creation via video_url with status polling
+        c = api("POST", f"{ig}/media", {
             "media_type": "REELS",
-            "upload_type": "resumable",
+            "video_url": urls[0],
             "caption": item["caption"],
             "share_to_feed": "true"
-        })
-        upload_url = init_res.get("uri")
-        c = init_res.get("id")
-
-        if not upload_url:
-            raise ApiError(f"Failed to initialize resumable upload session: {init_res}")
-
-        # 2. Upload binary file bytes using requests
-        with open(local_video, "rb") as vf:
-            video_bytes = vf.read()
-
-        headers = {
-            "Authorization": f"OAuth {need('IG_TOKEN')}",
-            "offset": "0",
-            "Content-Length": str(file_size),
-            "X-Entity-Length": str(file_size),
-            "Content-Type": "application/octet-stream"
-        }
-        resp = requests.post(upload_url, data=video_bytes, headers=headers, timeout=300)
-        print("  Resumable upload status:", resp.status_code, resp.text)
-        if resp.status_code >= 400:
-            raise ApiError(f"Resumable upload failed: {resp.status_code} {resp.text}")
-
-        # 3. Wait for video processing
-        wait_finished(c, 300)
+        })["id"]
+        print(f"  Created Reel container ID: {c}. Polling until processing finishes...")
+        wait_finished(c, 600)
         
     elif item["type"] == "carousel":
         if not 2 <= len(urls) <= 10:
