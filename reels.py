@@ -106,7 +106,7 @@ def make_reel(day, outdir, duration=20.0):
             "ffmpeg", "-y",
             "-stream_loop", "-1", "-i", bg_video,
             "-framerate", str(FPS), "-i", os.path.join(frames_dir, "_anim_frame_%04d.png"),
-            "-stream_loop", "-1", "-ss", str(song["start"]), "-i", song["path"],
+            "-ss", str(song["start"]), "-i", song["path"],
             "-filter_complex", f"[0:v][1:v]overlay=shortest=1[v]",
             "-map", "[v]",
             "-map", f"2:a",
